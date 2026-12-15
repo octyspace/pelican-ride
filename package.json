@@ -1,15 +1,22 @@
 {
   "name": "pelican-ride",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
+  "description": "PELICAN//RIDER 2077 — a futuristic 3D pelican riding a neon bicycle, procedurally built with Three.js · ZCode × DeepSeek-V4.1-Flash-1214",
   "scripts": {
     "build": "node build.mjs"
   },
   "dependencies": {
-    "three": "0.180.0"
+    "three": "0.187.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
 }

@@ -1,0 +1,1226 @@
+<!doctype html>
+<!-- PELICAN//RIDER 2077 · 3D 鹈鹕骑自行车 · 未来科技版
+     Built with ZCode × DeepSeek-V4.1-Flash-1214 · single-file / zero external requests -->
+<html lang="zh-CN" data-zcode-design>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05090d" />
+  <meta name="author" content="octyspace" />
+  <meta name="generator" content="ZCode × DeepSeek-V4.1-Flash-1214" />
+  <meta name="description" content="鹈鹕超频 PELICAN//RIDER 2077：一只骑着光轮自行车的未来科技鹈鹕，3D 实时渲染的霓虹环线夜巡交互场景。" />
+  <title>鹈鹕超频 · PELICAN//RIDER 2077</title>
+  <style>
+    /* ───────────────────────── tokens ───────────────────────── */
+    :root {
+      --bg: #05090d;
+      --surface: rgba(9, 15, 21, 0.72);
+      --fg: #eef3ed;
+      --muted: #92a1a8;
+      --faint: #61727a;
+      --line: rgba(238, 243, 237, 0.16);
+      --line-soft: rgba(238, 243, 237, 0.085);
+      --accent: #ff6a1f;
+      --accent-bright: #ff9a4a;
+      --mint: #5ff2d6;
+      --mint-dim: rgba(95, 242, 214, 0.62);
+      --font-display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+      --font-body: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", "SFMono-Regular", "Menlo", monospace;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --gutter: clamp(20px, 3vw, 44px);
+    }
+
+    /* ───────────────────────── base ───────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { height: 100%; background: var(--bg); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    p { text-wrap: pretty; }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* ───────────────────────── stage & atmosphere ───────────────────────── */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      outline: none;
+    }
+    #stage.is-dragging { cursor: grabbing; }
+    .fx-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 52% 46%, transparent 40%, rgba(2, 5, 9, 0.45) 100%);
+    }
+    .fx-scan {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.5;
+      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
+      mix-blend-mode: soft-light;
+    }
+
+    /* ───────────────────────── boot overlay ───────────────────────── */
+    .boot {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 42%, #0b151d 0%, #05090d 58%, #03060a 100%);
+      transition: opacity 0.65s var(--ease), visibility 0s linear 0.65s;
+    }
+    .boot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(238, 243, 237, 0.045) 1px, transparent 1px) 0 0 / 100% 64px,
+        linear-gradient(90deg, rgba(238, 243, 237, 0.045) 1px, transparent 1px) 0 0 / 64px 100%;
+      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .boot.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-inner {
+      position: relative;
+      width: min(360px, 80vw);
+      display: grid;
+      gap: 14px;
+    }
+    .boot-mark { width: 56px; height: 56px; color: var(--fg); }
+    .boot-kicker {
+      margin: 4px 0 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--mint);
+    }
+    .boot-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+    .boot-title span { color: var(--accent); margin: 0 2px; }
+    .boot-bar {
+      height: 3px;
+      margin-top: 10px;
+      background: rgba(238, 243, 237, 0.12);
+      overflow: hidden;
+    }
+    .boot-bar i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(255, 106, 31, 0.8);
+    }
+    .boot-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .boot-credit {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .boot-credit b { color: var(--muted); font-weight: 600; }
+    .boot-credit span { color: var(--accent); margin: 0 4px; }
+
+    /* ───────────────────────── HUD frame ───────────────────────── */
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      background: linear-gradient(90deg, rgba(4, 8, 12, 0.74) 0%, rgba(4, 8, 12, 0.42) 52%, transparent 100%);
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.35s var(--ease);
+    }
+    body.hud-hidden .hud::before { opacity: 0; }
+    .hud button,
+    .hud a,
+    .hud input { pointer-events: auto; }
+    body.hud-hidden .hud > * { opacity: 0 !important; }
+    body.hud-hidden .hud button,
+    body.hud-hidden .hud a,
+    body.hud-hidden .hud input { pointer-events: none !important; }
+    .hud > * { transition: opacity 0.35s var(--ease); }
+
+    /* ───────────────────────── top bar ───────────────────────── */
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 22px var(--gutter) 0;
+    }
+    .brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .brand-mark { width: 40px; height: 40px; flex: none; color: var(--fg); }
+    .brand-text { display: flex; flex-direction: column; gap: 3px; }
+    .brand-text b {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-text b span { color: var(--accent); margin: 0 1px; }
+    .brand-text small {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .route-chip {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 16px;
+      border: 1px solid var(--line-soft);
+      background: rgba(7, 12, 17, 0.52);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: rgba(238, 243, 237, 0.82);
+      white-space: nowrap;
+    }
+    .route-chip i { width: 1px; height: 12px; background: var(--line); }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      animation: pulseDot 2.4s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(95, 242, 214, 0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(95, 242, 214, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(95, 242, 214, 0); }
+    }
+    body.is-paused .pulse-dot { animation: none; background: var(--muted); }
+    body.is-paused .route-chip { color: var(--muted); }
+    .top-actions { justify-self: end; display: inline-flex; gap: 8px; }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: rgba(7, 12, 17, 0.56);
+      border: 1px solid var(--line-soft);
+      color: rgba(238, 243, 237, 0.8);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn:hover { border-color: rgba(238, 243, 237, 0.4); color: var(--fg); background: rgba(12, 20, 27, 0.78); }
+    .icon-btn.is-on { color: var(--mint); border-color: rgba(95, 242, 214, 0.45); }
+    #iconSoundOn, #iconPlay { display: none; }
+    .icon-btn.is-on #iconSoundOff { display: none; }
+    .icon-btn.is-on #iconSoundOn { display: block; }
+    body.is-paused #iconPause { display: none; }
+    body.is-paused #iconPlay { display: block; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+    /* ───────────────────────── hero copy ───────────────────────── */
+    .hero-copy {
+      position: absolute;
+      left: var(--gutter);
+      top: clamp(106px, 14.5vh, 152px);
+      width: min(390px, 31vw);
+      padding-left: 22px;
+    }
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 6px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(238, 243, 237, 0.34), rgba(238, 243, 237, 0.04));
+    }
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 3px;
+      height: 42px;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(255, 106, 31, 0.5);
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .kicker span { color: var(--accent-bright); letter-spacing: 0.14em; }
+    h1 {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-family: var(--font-display);
+      line-height: 0.9;
+    }
+    .h1-cn {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 7.4vw, 112px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      color: var(--fg);
+      text-shadow: 0 4px 36px rgba(3, 7, 11, 0.65);
+    }
+    .h1-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.6px rgba(238, 243, 237, 0.84);
+      text-shadow: none;
+      letter-spacing: -0.015em;
+    }
+    .h1-en {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.27em;
+      line-height: 1;
+      color: var(--fg);
+    }
+    .h1-en::before { content: ""; width: 7px; height: 7px; background: var(--accent); flex: none; }
+    .h1-en span { color: var(--accent); letter-spacing: 0.05em; }
+    .lede {
+      margin: 22px 0 0;
+      max-width: 31ch;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: rgba(238, 243, 237, 0.72);
+      letter-spacing: 0.01em;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin: 24px 0 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      color: rgba(238, 243, 237, 0.58);
+    }
+    .spec-list li { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+    .spec-list li span { color: var(--accent-bright); font-size: 9px; }
+
+    /* ───────────────────────── telemetry panel ───────────────────────── */
+    .telemetry {
+      position: absolute;
+      right: clamp(20px, 2.6vw, 40px);
+      top: clamp(102px, 13vh, 134px);
+      width: 268px;
+      padding: 15px 18px 13px;
+      background: linear-gradient(180deg, rgba(9, 15, 21, 0.82), rgba(6, 10, 15, 0.68));
+      border: 1px solid var(--line-soft);
+      backdrop-filter: blur(14px) saturate(125%);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    }
+    .telemetry::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: -1px;
+      width: 46px;
+      height: 2px;
+      background: var(--mint);
+      box-shadow: 0 0 12px rgba(95, 242, 214, 0.5);
+    }
+    .telemetry.is-hyper::before { background: var(--accent); box-shadow: 0 0 12px rgba(255, 106, 31, 0.7); }
+    .corner {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(238, 243, 237, 0.55);
+      pointer-events: none;
+    }
+    .corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .corner.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+    .corner.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+    .corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+    .panel-status { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); }
+    .panel-status i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .telemetry.is-hyper .panel-status { color: var(--accent-bright); }
+    .telemetry.is-paused .panel-status { color: var(--muted); }
+    .speed-block { padding: 13px 0 12px; }
+    .speed-label { display: block; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+    .speed-read { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; }
+    #speedVal {
+      font-family: var(--font-display);
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+    .speed-unit { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--accent-bright); }
+    .speed-bar { height: 3px; margin-top: 10px; background: rgba(238, 243, 237, 0.12); overflow: hidden; }
+    .speed-bar i { display: block; height: 100%; width: 32%; background: linear-gradient(90deg, #ff5a14, #ffb066); transition: width 0.12s linear; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0;
+      padding: 11px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .stats > div { padding-left: 11px; border-left: 1px solid var(--line-soft); min-width: 0; }
+    .stats > div:first-child { padding-left: 0; border-left: 0; }
+    .stats dt { margin-bottom: 3px; font-size: 10px; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; }
+    .stats dd { margin: 0; display: flex; align-items: baseline; gap: 3px; }
+    .stats dd span { font-family: var(--font-mono); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .stats dd small { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.06em; color: var(--faint); }
+    .core-block { padding: 11px 0 3px; }
+    .core-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+    }
+    .core-head span:last-child { color: var(--fg); }
+    .core-meter { position: relative; height: 8px; background: rgba(238, 243, 237, 0.1); overflow: hidden; }
+    .core-meter i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #ff5a14, #ffb45e); transition: width 0.12s linear; }
+    .core-meter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 11px, rgba(6, 10, 15, 0.92) 11px 13px);
+      pointer-events: none;
+    }
+    .chart-wrap { margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--line-soft); }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .chart-head b { color: var(--fg); font-weight: 600; }
+    #torqueChart { display: block; width: 100%; height: 58px; }
+    .telemetry-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .telemetry-foot b { color: var(--fg); font-weight: 600; }
+    .panel-credit {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .panel-credit::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin-right: 6px;
+      vertical-align: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 6px rgba(255, 106, 31, 0.7);
+    }
+    .panel-credit b { color: var(--muted); font-weight: 600; }
+    .panel-credit span { color: var(--accent-bright); margin: 0 3px; }
+
+    /* ───────────────────────── bottom hint strip ───────────────────────── */
+    .hint-strip {
+      position: absolute;
+      left: 50%;
+      bottom: 138px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: rgba(238, 243, 237, 0.52);
+      white-space: nowrap;
+    }
+    .hint-strip span { display: inline-flex; align-items: center; gap: 6px; }
+    .hint-strip kbd {
+      font: inherit;
+      color: rgba(238, 243, 237, 0.84);
+      border: 1px solid rgba(238, 243, 237, 0.22);
+      background: rgba(7, 12, 17, 0.5);
+      padding: 2px 5px;
+      line-height: 1.2;
+    }
+
+    /* ───────────────────────── control dock ───────────────────────── */
+    .dock {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      width: min(760px, calc(100vw - 320px));
+      display: flex;
+      align-items: stretch;
+      background: linear-gradient(180deg, rgba(9, 15, 21, 0.84), rgba(6, 10, 15, 0.74));
+      border: 1px solid var(--line-soft);
+      backdrop-filter: blur(16px) saturate(125%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+    }
+    .dock::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      bottom: -1px;
+      width: 58px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(255, 106, 31, 0.55);
+    }
+    .dock-group { padding: 13px 18px 14px; }
+    .camera-group { flex: 0 0 auto; border-right: 1px solid var(--line-soft); }
+    .speed-group { flex: 1 1 auto; min-width: 230px; }
+    .dock-label {
+      display: block;
+      margin-bottom: 9px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dock-label-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .dock-label-row .dock-label { margin-bottom: 9px; }
+    #speedOutput { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--accent-bright); }
+    .segmented { display: flex; gap: 4px; }
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(238, 243, 237, 0.64);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .seg-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .seg-btn:hover { color: var(--fg); background: rgba(238, 243, 237, 0.05); }
+    .seg-btn.is-active { color: var(--fg); border-color: rgba(255, 106, 31, 0.62); background: rgba(255, 106, 31, 0.12); }
+    .seg-btn.is-active svg { color: var(--accent-bright); }
+    .range {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      --val: 62%;
+    }
+    .range::-webkit-slider-runnable-track {
+      height: 4px;
+      background: linear-gradient(to right, var(--accent) 0 var(--val), rgba(238, 243, 237, 0.14) var(--val) 100%);
+    }
+    .range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 20px;
+      margin-top: -8px;
+      border-radius: 1px;
+      background: var(--fg);
+      border: 1px solid #0a1016;
+      box-shadow: 0 0 0 1px rgba(238, 243, 237, 0.25), 0 0 14px rgba(255, 106, 31, 0.45);
+      cursor: ew-resize;
+    }
+    .range::-moz-range-track { height: 4px; background: rgba(238, 243, 237, 0.14); }
+    .range::-moz-range-progress { height: 4px; background: var(--accent); }
+    .range::-moz-range-thumb { width: 12px; height: 20px; border-radius: 1px; background: var(--fg); border: 1px solid #0a1016; }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: var(--faint);
+    }
+
+    /* ───────────────────────── boost button ───────────────────────── */
+    .boost-btn {
+      position: absolute;
+      right: clamp(22px, 3vw, 46px);
+      bottom: clamp(24px, 4vh, 40px);
+      width: 124px;
+      height: 124px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 36%, rgba(255, 106, 31, 0.22), rgba(8, 13, 18, 0.88) 64%);
+      color: var(--fg);
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(238, 243, 237, 0.14);
+      transition: transform 0.18s var(--ease), box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .boost-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .boost-ring circle { fill: none; stroke-width: 2.5; }
+    .ring-bg { stroke: rgba(238, 243, 237, 0.12); }
+    .ring-fg {
+      stroke: var(--accent);
+      stroke-linecap: butt;
+      transition: stroke-dashoffset 0.12s linear, stroke 0.2s ease;
+      filter: drop-shadow(0 0 5px rgba(255, 106, 31, 0.65));
+    }
+    .boost-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+    .boost-icon { width: 26px; height: 26px; margin-bottom: 2px; fill: var(--accent-bright); filter: drop-shadow(0 0 10px rgba(255, 106, 31, 0.6)); }
+    .boost-core b { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.14em; padding-left: 0.14em; line-height: 1.1; }
+    .boost-core small { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em; color: var(--muted); }
+    .boost-btn:hover {
+      transform: scale(1.035);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 138, 58, 0.42), 0 0 34px rgba(255, 106, 31, 0.22);
+    }
+    .boost-btn.is-pressed,
+    .boost-btn.is-boosting {
+      transform: scale(0.97);
+      background: radial-gradient(circle at 50% 40%, rgba(255, 122, 42, 0.52), rgba(16, 10, 7, 0.92) 68%);
+      box-shadow: 0 0 0 1px rgba(255, 138, 58, 0.7), 0 0 52px rgba(255, 106, 31, 0.45), inset 0 0 26px rgba(255, 106, 31, 0.28);
+    }
+    .boost-btn.is-boosting .boost-icon { animation: boltPulse 0.34s ease-in-out infinite alternate; }
+    @keyframes boltPulse {
+      from { transform: scale(1); opacity: 0.82; }
+      to { transform: scale(1.16); opacity: 1; }
+    }
+    .boost-btn.is-empty .ring-fg { stroke: rgba(238, 243, 237, 0.28); filter: none; }
+    .boost-btn.is-empty .boost-core b { color: var(--muted); }
+
+    /* ───────────────────────── toast & hud return ───────────────────────── */
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 178px;
+      z-index: 6;
+      transform: translate(-50%, 8px);
+      padding: 8px 16px;
+      background: rgba(7, 12, 17, 0.84);
+      border: 1px solid rgba(238, 243, 237, 0.16);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--fg);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease);
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .toast::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 9px; vertical-align: 1px; background: var(--accent); }
+    .hud-return {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      padding: 9px 14px;
+      background: rgba(7, 12, 17, 0.74);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--fg);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, border-color 0.15s ease;
+    }
+    .hud-return:hover { border-color: rgba(238, 243, 237, 0.4); }
+    .hud-return.is-visible { opacity: 0.88; pointer-events: auto; }
+
+    /* ───────────────────────── error fallback ───────────────────────── */
+    .webgl-error {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(4, 7, 11, 0.94);
+    }
+    .webgl-error[hidden] { display: none; }
+    .webgl-error-box {
+      max-width: 430px;
+      padding: 28px 28px 26px;
+      border: 1px solid var(--line);
+      background: #081018;
+    }
+    .webgl-error h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 24px; letter-spacing: 0.01em; }
+    .webgl-error p { margin: 0 0 8px; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+    .webgl-error p[data-detail] { color: var(--accent-bright); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; word-break: break-word; }
+    .webgl-error button {
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: var(--accent);
+      border: 0;
+      color: #0b0d0f;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+    .webgl-error button:hover { background: var(--accent-bright); }
+    .boot-fallback { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    /* ───────────────────────── responsive ───────────────────────── */
+    @media (max-width: 1279px) {
+      .telemetry { width: 242px; padding: 14px 15px 12px; }
+      #speedVal { font-size: 60px; }
+      .hero-copy { width: min(330px, 31vw); }
+      .lede { font-size: 13.5px; max-width: 27ch; }
+      .dock { width: min(700px, calc(100vw - 300px)); }
+      .dock-group { padding: 12px 14px 13px; }
+      .seg-btn { padding: 0 8px; font-size: 11.5px; gap: 5px; }
+      .hint-strip { display: none; }
+    }
+    @media (max-width: 1120px) {
+      .topbar { padding: 16px 20px 0; }
+      .route-chip { display: none; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-text b { font-size: 16px; }
+      .hero-copy { left: 22px; top: 104px; width: min(290px, 36vw); padding-left: 16px; }
+      .h1-cn { font-size: clamp(52px, 7.2vw, 78px); }
+      .kicker { font-size: 9.5px; margin-bottom: 14px; }
+      .lede { margin-top: 16px; font-size: 12.5px; line-height: 1.75; max-width: 25ch; }
+      .spec-list { display: none; }
+      .telemetry { right: 18px; top: 96px; width: 226px; padding: 13px 14px 11px; }
+      .panel-head { font-size: 8.5px; letter-spacing: 0.12em; }
+      .speed-block { padding: 10px 0 10px; }
+      #speedVal { font-size: 52px; }
+      .stats { padding: 9px 0; }
+      .stats dd span { font-size: 17px; }
+      .stats > div { padding-left: 8px; }
+      .stats dt { font-size: 9px; }
+      .core-block { padding: 9px 0 2px; }
+      .chart-wrap { margin-top: 6px; padding-top: 7px; }
+      #torqueChart { height: 46px; }
+      .telemetry-foot { margin-top: 5px; font-size: 9px; }
+      .hint-strip { display: none; }
+      .dock {
+        left: 20px;
+        right: auto;
+        bottom: 20px;
+        transform: none;
+        width: min(620px, calc(100vw - 158px));
+      }
+      .dock-group { padding: 11px 13px 12px; }
+      .seg-btn { padding: 0 7px; height: 34px; font-size: 11px; gap: 5px; }
+      .seg-btn svg { width: 14px; height: 14px; }
+      .speed-group { min-width: 190px; }
+      .boost-btn { right: 18px; bottom: 20px; width: 104px; height: 104px; }
+      .boost-icon { width: 22px; height: 22px; }
+      .boost-core b { font-size: 16px; }
+      .boost-core small { font-size: 7px; }
+      .toast { bottom: 136px; }
+    }
+    @media (max-width: 767px) {
+      .hud::before {
+        width: 100%;
+        height: 230px;
+        bottom: auto;
+        background: linear-gradient(180deg, rgba(4, 8, 12, 0.82) 0%, rgba(4, 8, 12, 0.42) 55%, transparent 100%);
+      }
+      .topbar {
+        grid-template-columns: 1fr auto;
+        padding: 13px 14px 0;
+        gap: 8px;
+      }
+      .brand { gap: 9px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-text b { font-size: 15px; letter-spacing: 0.06em; }
+      .brand-text small { font-size: 7.5px; letter-spacing: 0.16em; }
+      .top-actions { gap: 6px; }
+      .icon-btn { width: 34px; height: 34px; }
+      .icon-btn svg { width: 15px; height: 15px; }
+      .hero-copy {
+        left: 16px;
+        top: 72px;
+        width: calc(100% - 32px);
+        padding-left: 13px;
+      }
+      .hero-copy::after { height: 30px; top: 3px; width: 2px; }
+      .hero-copy::before { top: 3px; bottom: 2px; }
+      .kicker { margin-bottom: 10px; font-size: 9px; letter-spacing: 0.1em; gap: 7px; }
+      h1 { display: block; }
+      .h1-cn { display: inline; font-size: clamp(42px, 12.5vw, 56px); line-height: 1; letter-spacing: -0.04em; }
+      .h1-outline { margin-left: 5px; -webkit-text-stroke-width: 1.2px; }
+      .h1-en { display: flex; margin-top: 11px; font-size: 10px; letter-spacing: 0.24em; }
+      .lede, .spec-list { display: none; }
+      .telemetry {
+        left: 12px;
+        right: 106px;
+        top: auto;
+        bottom: 168px;
+        width: auto;
+        padding: 9px 11px 9px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+          "speed stats"
+          "speed core";
+        column-gap: 12px;
+        row-gap: 7px;
+        align-items: center;
+      }
+      .panel-head, .chart-wrap, .telemetry-foot, .panel-credit, .corner { display: none; }
+      .speed-block {
+        grid-area: speed;
+        padding: 0 12px 0 0;
+        border-right: 1px solid var(--line-soft);
+      }
+      .speed-label { font-size: 8.5px; letter-spacing: 0.05em; }
+      .speed-read { margin-top: 1px; gap: 4px; }
+      #speedVal { font-size: 37px; letter-spacing: -0.03em; }
+      .speed-unit { font-size: 7.5px; letter-spacing: 0.08em; }
+      .speed-bar { width: 88px; height: 2px; margin-top: 5px; }
+      .stats {
+        grid-area: stats;
+        padding: 0;
+        border: 0;
+        gap: 0;
+      }
+      .stats > div { padding-left: 7px; }
+      .stats dt { font-size: 8.5px; margin-bottom: 0; letter-spacing: 0.01em; }
+      .stats dd span { font-size: 14.5px; }
+      .stats dd small { display: none; }
+      .core-block { grid-area: core; padding: 0; }
+      .core-head { margin-bottom: 4px; font-size: 8px; letter-spacing: 0.06em; }
+      .core-en { display: none; }
+      .core-meter { height: 5px; }
+      .boost-btn { right: 12px; bottom: 160px; width: 84px; height: 84px; }
+      .boost-ring circle { stroke-width: 3; }
+      .boost-icon { width: 18px; height: 18px; margin-bottom: 0; }
+      .boost-core { gap: 1px; }
+      .boost-core b { font-size: 13.5px; letter-spacing: 0.1em; padding-left: 0.1em; }
+      .boost-core small { font-size: 6px; letter-spacing: 0.08em; }
+      .dock {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        transform: none;
+        flex-direction: column;
+      }
+      .camera-group { border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 8px 9px 7px; }
+      .camera-group > .dock-label { display: none; }
+      .segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+      .seg-btn { height: 34px; padding: 0 2px; font-size: 11px; gap: 4px; }
+      .speed-group { padding: 7px 12px 7px; min-width: 0; }
+      .dock-label-row .dock-label { margin-bottom: 2px; font-size: 8px; }
+      #speedOutput { font-size: 10px; }
+      .range { height: 24px; }
+      .range-ticks { display: none; }
+      .hint-strip { display: none; }
+      .toast { bottom: 248px; font-size: 9.5px; letter-spacing: 0.08em; padding: 7px 12px; max-width: calc(100vw - 24px); }
+      .hud-return { right: 10px; bottom: 10px; }
+    }
+    @media (max-width: 380px) {
+      .telemetry { right: 98px; bottom: 160px; }
+      .boost-btn { width: 78px; height: 78px; right: 10px; bottom: 154px; }
+      .stats dd span { font-size: 13px; }
+      .h1-cn { font-size: 42px; }
+    }
+    @media (max-width: 1120px) and (max-height: 700px) and (min-width: 768px) {
+      .lede { display: none; }
+      .telemetry { top: 86px; }
+      .chart-wrap { display: none; }
+      .hero-copy { top: 94px; }
+      .h1-cn { font-size: 56px; }
+    }
+    @media (min-width: 1121px) and (max-height: 740px) {
+      .lede { font-size: 13px; margin-top: 14px; }
+      .spec-list { display: none; }
+      .hero-copy { top: 92px; }
+      .h1-cn { font-size: clamp(58px, 6.4vw, 92px); }
+      .telemetry { top: 88px; }
+      .chart-wrap { display: none; }
+      .hint-strip { display: none; }
+      .toast { bottom: 140px; }
+    }
+    @media (max-height: 520px) and (min-width: 600px) {
+      .topbar { padding: 8px 16px 0; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .brand-text b { font-size: 15px; }
+      .brand-text small { display: none; }
+      .icon-btn { width: 32px; height: 32px; }
+      .hero-copy { top: 56px; left: 18px; width: 242px; padding-left: 12px; }
+      .hero-copy::after { height: 28px; }
+      .kicker { display: none; }
+      h1 { display: block; }
+      .h1-cn { display: inline; font-size: 42px; line-height: 1; }
+      .h1-outline { margin-left: 5px; -webkit-text-stroke-width: 1.2px; }
+      .h1-en { display: flex; margin-top: 8px; font-size: 9px; letter-spacing: 0.22em; }
+      .lede, .spec-list { display: none; }
+      .telemetry { top: 54px; right: 12px; width: 192px; padding: 8px 10px 9px; }
+      .panel-head { padding-bottom: 6px; font-size: 8px; letter-spacing: 0.1em; }
+      .speed-block { padding: 6px 0; }
+      .speed-label { font-size: 9px; }
+      .speed-read { margin-top: 1px; }
+      #speedVal { font-size: 38px; }
+      .speed-bar { margin-top: 4px; }
+      .stats { padding: 6px 0; }
+      .stats > div { padding-left: 7px; }
+      .stats dt { margin-bottom: 1px; font-size: 8px; }
+      .stats dd span { font-size: 14.5px; }
+      .stats dd small { display: none; }
+      .core-block, .chart-wrap, .telemetry-foot, .panel-credit, .corner { display: none; }
+      .dock {
+        left: 12px;
+        right: auto;
+        bottom: 10px;
+        width: calc(100vw - 132px);
+        transform: none;
+        flex-direction: row;
+      }
+      .camera-group { border-right: 1px solid var(--line-soft); border-bottom: 0; padding: 7px 9px; }
+      .camera-group > .dock-label { display: none; }
+      .segmented { display: flex; gap: 2px; }
+      .seg-btn { height: 32px; padding: 0 7px; font-size: 10.5px; gap: 4px; }
+      .seg-btn svg { width: 13px; height: 13px; }
+      .speed-group { padding: 6px 10px 5px; min-width: 150px; }
+      .dock-label-row .dock-label { margin-bottom: 2px; font-size: 8px; }
+      #speedOutput { font-size: 9.5px; }
+      .range { height: 22px; }
+      .range-ticks { display: none; }
+      .boost-btn { right: 12px; bottom: 10px; width: 82px; height: 82px; }
+      .boost-icon { width: 17px; height: 17px; margin-bottom: 0; }
+      .boost-core b { font-size: 13px; }
+      .boost-core small { display: none; }
+      .hint-strip { display: none; }
+      .toast { bottom: 104px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- boot sequence -->
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <svg class="boot-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2.5 42.5 13v22L24 45.5 5.5 35V13Z" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.3"/>
+        <path d="M10.5 27.2c.6-5 4.5-8.6 9.7-8.6 3.8 0 6.7 1.9 8.3 5.1l15.2-3-14.3 8c-1.2 3.8-4.6 6.3-9.1 6.3-4.8 0-8.6-2.8-9.8-7.8Z" fill="currentColor"/>
+        <circle cx="22.2" cy="24.2" r="1.9" fill="#05090d"/>
+        <path d="M14.5 36.5 31.5 34" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="square"/>
+        <path d="M19.5 40.5 33 38.6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="square" opacity=".65"/>
+      </svg>
+      <p class="boot-kicker">NEO-AVES MOTION LAB // BOOT SEQUENCE</p>
+      <p class="boot-title">PELICAN<span>//</span>RIDER</p>
+      <div class="boot-bar"><i id="bootFill"></i></div>
+      <div class="boot-row"><span id="bootMsg">校准聚变喉囊…</span><span id="bootPct">00%</span></div>
+      <p class="boot-credit">BUILT WITH <b>ZCODE</b><span>×</span><b>DEEPSEEK-V4.1-FLASH-1214</b></p>
+    </div>
+  </div>
+
+  <canvas id="stage" aria-label="3D 场景：一只未来科技风格的鹈鹕骑着发光自行车，在霓虹环线上夜巡"></canvas>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+
+  <div id="hud" class="hud">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandLink" aria-label="PELICAN//RIDER 2077，回到主视角">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 2.5 42.5 13v22L24 45.5 5.5 35V13Z" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.3"/>
+          <path d="M10.5 27.2c.6-5 4.5-8.6 9.7-8.6 3.8 0 6.7 1.9 8.3 5.1l15.2-3-14.3 8c-1.2 3.8-4.6 6.3-9.1 6.3-4.8 0-8.6-2.8-9.8-7.8Z" fill="currentColor"/>
+          <circle cx="22.2" cy="24.2" r="1.9" fill="#05090d"/>
+          <path d="M14.5 36.5 31.5 34" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="square"/>
+          <path d="M19.5 40.5 33 38.6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="square" opacity=".65"/>
+        </svg>
+        <span class="brand-text">
+          <b>PELICAN<span>//</span>RIDER</b>
+          <small>NEO-AVES MOTION LAB</small>
+        </span>
+      </a>
+
+      <div class="route-chip" aria-label="当前路线：赤道环线 07，夜间巡游">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>赤道环线 07</span>
+        <i aria-hidden="true"></i>
+        <span>夜间巡游</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="开启声场" title="声场（S）">
+          <svg id="iconSoundOff" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="m16 9 4.5 4.5M20.5 9 16 13.5"/></svg>
+          <svg id="iconSoundOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6a8.6 8.6 0 0 1 0 12"/></svg>
+        </button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="暂停动态" title="暂停 / 继续（P）">
+          <svg id="iconPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+          <svg id="iconPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5Z"/></svg>
+        </button>
+        <button id="fsBtn" class="icon-btn" type="button" aria-label="全屏" title="全屏（F）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-copy" aria-labelledby="pageTitle">
+      <p class="kicker"><span>SPECIMEN 07</span>机械鹈鹕 · 夜巡形态</p>
+      <h1 id="pageTitle">
+        <span class="h1-cn">鹈鹕</span>
+        <span class="h1-cn h1-outline">超频</span>
+        <span class="h1-en">PELICAN<span>//</span>RIDER</span>
+      </h1>
+      <p class="lede">一只拒绝迁徙的鹈鹕，把喉囊接上聚变核心，骑着光轮穿过 2077 年的赤道环线。</p>
+      <ul class="spec-list" aria-label="载具特性">
+        <li><span>01</span>聚变喉囊</li>
+        <li><span>02</span>光轮传动</li>
+        <li><span>03</span>矢量尾焰</li>
+      </ul>
+    </section>
+
+    <aside class="telemetry" aria-label="实时遥测">
+      <div class="panel-head">
+        <span>LIVE TELEMETRY</span>
+        <span class="panel-status"><i aria-hidden="true"></i><span id="runState">RUN</span></span>
+      </div>
+      <div class="speed-block">
+        <span class="speed-label">即时速度</span>
+        <div class="speed-read"><span id="speedVal" class="num">111</span><span class="speed-unit">KM/H</span></div>
+        <div class="speed-bar"><i id="speedBar"></i></div>
+      </div>
+      <dl class="stats">
+        <div><dt>踏频</dt><dd><span id="cadenceVal" class="num">043</span><small>RPM</small></dd></div>
+        <div><dt>输出功率</dt><dd><span id="powerVal" class="num">401</span><small>W</small></dd></div>
+        <div><dt>当前档位</dt><dd><span id="gearVal" class="num">04</span><small>/07</small></dd></div>
+      </dl>
+      <div class="core-block">
+        <div class="core-head"><span>聚变核心<span class="core-en"> FUSION CORE</span></span><span id="corePct" class="num">100%</span></div>
+        <div class="core-meter"><i id="coreFill"></i></div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-head"><span>扭矩曲线 TORQUE</span><span>PEAK <b id="peakVal" class="num">0</b> W</span></div>
+        <canvas id="torqueChart" width="640" height="144" aria-hidden="true"></canvas>
+      </div>
+      <div class="telemetry-foot"><span>里程 ODO</span><span><b id="odoVal" class="num">12.408</b> KM</span></div>
+      <div class="panel-credit"><b>ZCODE</b><span>×</span><b>DEEPSEEK-V4.1-FLASH-1214</b></div>
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+    </aside>
+
+    <div class="hint-strip" aria-hidden="true">
+      <span><kbd>拖拽</kbd>旋转视角</span>
+      <span><kbd>滚轮</kbd>缩放</span>
+      <span><kbd>空格</kbd>氮气</span>
+      <span><kbd>1–4</kbd>机位</span>
+      <span><kbd>P</kbd>暂停</span>
+      <span><kbd>H</kbd>隐藏界面</span>
+    </div>
+
+    <section class="dock" aria-label="骑行控制">
+      <div class="dock-group camera-group">
+        <span class="dock-label">机位 CAMERA</span>
+        <div class="segmented" role="group" aria-label="镜头机位">
+          <button type="button" class="seg-btn is-active" data-cam="hero" aria-pressed="true" title="主视角（1）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12 3.5V6M12 18v2.5M3.5 12H6M18 12h2.5"/></svg>
+            <span>主视角</span>
+          </button>
+          <button type="button" class="seg-btn" data-cam="chase" aria-pressed="false" title="追尾视角（2）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17.5 12 7.5l7.5 10"/><path d="M8.5 20.5 12 15.5l3.5 5"/></svg>
+            <span>追尾</span>
+          </button>
+          <button type="button" class="seg-btn" data-cam="side" aria-pressed="false" title="侧掠视角（3）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="15.5" r="3"/><circle cx="17.5" cy="15.5" r="3"/><path d="M6.5 15.5 10 9.5h4.2l3.3 6M10 9.5 12.5 15.5H8"/></svg>
+            <span>侧掠</span>
+          </button>
+          <button type="button" class="seg-btn" data-cam="free" aria-pressed="false" title="自由环绕（4）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8.4" ry="3.7" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="2"/><circle cx="18.8" cy="7.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span>自由</span>
+          </button>
+        </div>
+      </div>
+      <div class="dock-group speed-group">
+        <div class="dock-label-row">
+          <label for="speedRange" class="dock-label">巡航速度 THRUST</label>
+          <output id="speedOutput" class="num" for="speedRange">62%</output>
+        </div>
+        <input id="speedRange" class="range" type="range" min="0" max="100" step="1" value="62" aria-label="巡航速度" />
+        <div class="range-ticks" aria-hidden="true"><span>怠速</span><span>巡航</span><span>极限</span></div>
+      </div>
+    </section>
+
+    <button id="boostBtn" class="boost-btn" type="button" aria-label="按住进行氮气加速，轻点触发短时爆发" title="按住加速 / 轻点爆发（空格）">
+      <svg class="boost-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"/>
+        <circle class="ring-fg" id="boostRingFg" cx="60" cy="60" r="54"/>
+      </svg>
+      <span class="boost-core">
+        <svg class="boost-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.4 5.2 13.6h5.2L9.8 21.6l8.4-11.8h-5.4l.4-7.4Z"/></svg>
+        <b>氮气</b>
+        <small>HOLD / SPACE</small>
+      </span>
+    </button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <button id="hudReturn" class="hud-return" type="button">按 H 恢复界面</button>
+
+  <div id="webglError" class="webgl-error" role="alert" hidden>
+    <div class="webgl-error-box">
+      <h2>环线信号中断</h2>
+      <p>当前浏览器未能启动 WebGL 3D 渲染。请开启硬件加速，或换用最新版 Chrome / Edge 后重试。</p>
+      <p data-detail></p>
+      <button type="button" onclick="location.reload()">重新加载</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="webgl-error" style="display:grid">
+      <div class="webgl-error-box">
+        <h2>需要启用 JavaScript</h2>
+        <p>「鹈鹕超频」是实时 3D 交互场景，请启用 JavaScript 后刷新页面。</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script>
+/*__INLINE_JS__*/
+  </script>
+</body>
+</html>

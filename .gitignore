@@ -1,5 +1,8 @@
 outputs/
 work/
+media-shots/
+media-src/
+tools/
 .DS_Store
 Thumbs.db
 node_modules/
